@@ -47,12 +47,13 @@ body.app-body {
     width: 44px;
     height: 44px;
     border-radius: 15px;
-    background: linear-gradient(135deg, var(--teal), #14b8a6);
+    background: transparent;
     color: #fff;
     display: grid;
     place-items: center;
     font-size: 24px;
-    box-shadow: 0 12px 24px rgba(15, 118, 110, 0.22);
+    box-shadow: none;
+    padding: 2px;
 }
 
 .brand-copy {
@@ -726,8 +727,8 @@ html {
 }
 
 .brand-mark {
-    width: 38px;
-    height: 38px;
+    width: 56px;
+    height: 56px;
     font-size: 20px;
 }
 
@@ -856,6 +857,202 @@ html {
 .app-sidebar .logout-link {
     background: #ffffff;
     border-color: #D9E2EC;
+}
+
+/* Collapsible master / group menus */
+.nav-group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.nav-group-toggle i {
+    margin-right: 4px;
+}
+
+.nav-group-toggle:hover {
+    background: #DFE7EF;
+    color: var(--teal);
+}
+
+.nav-group-toggle .chev {
+    margin: 0;
+    font-size: 0.7rem;
+    transition: transform 0.2s ease;
+}
+
+.nav-group-toggle.collapsed .chev {
+    transform: rotate(-90deg);
+}
+
+.sub-menu .side-link {
+    margin-left: 8px;
+}
+
+/* Roles page */
+.perm-group {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fbfdfe;
+}
+
+.perm-group-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.perm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+}
+
+/* Login page */
+.login-shell {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    width: min(980px, 100%);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+}
+
+.login-brand {
+    background: linear-gradient(160deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
+    color: #fff;
+    padding: 36px 30px;
+    display: flex;
+    align-items: center;
+}
+
+.login-brand-inner h1 {
+    font-size: 1.9rem;
+}
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 14px 0 2px;
+}
+
+.login-clinic-name {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 22px;
+}
+
+.login-logo {
+    width: 80px;
+    height: 80px;
+    font-size: 26px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.login-feats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.login-feats li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.login-form-wrap {
+    padding: 38px 36px;
+}
+
+.login-card h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.field-icon {
+    position: relative;
+}
+
+.field-icon > i:first-child {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.field-icon .form-control {
+    padding-left: 40px;
+    height: 44px;
+}
+
+.pass-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    border-radius: 10px;
+}
+
+.pass-toggle:hover {
+    background: #f1f5f9;
+    color: var(--teal);
+}
+
+.demo-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: grid;
+    gap: 4px;
+}
+
+@media (max-width: 767.98px) {
+    .login-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand {
+        padding: 22px 24px;
+    }
+
+    .login-feats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .login-form-wrap {
+        padding: 26px 22px;
+    }
+}
+
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 @media print {

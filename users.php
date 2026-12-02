@@ -8,7 +8,6 @@ requirePermission('users');
 
 $message = '';
 $allRoles = getRoles();
-$allPermissions = ['dashboard','patients','appointments','treatments','doctors','billing','reports','settings','users','portal','family','feedback','payroll','schedule','chart','prescription','documents','loyalty','inventory'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_user'])) {
     $message = deleteUser((int) ($_POST['id'] ?? 0));
@@ -27,16 +26,21 @@ if (isset($_GET['edit'])) {
         }
     }
 }
-$editPerms = $editUser ? normalizePermissions($editUser['permissions']) : $allRoles['reception']['permissions'];
+$permissionLabels = ['dashboard' => 'Dashboard','patients' => 'Patients','appointments' => 'Appointments','treatments' => 'Treatments','doctors' => 'Doctors','billing' => 'Billing','reports' => 'Reports','settings' => 'Settings','users' => 'Users','portal' => 'Portal','family' => 'Family','feedback' => 'Feedback','payroll' => 'Payroll','schedule' => 'Doctor Schedule','chart' => 'Dental Chart','prescription' => 'Prescription','documents' => 'Documents','loyalty' => 'Loyalty','inventory' => 'Inventory','roles' => 'Roles & Menu Access'];
+$allPermissions = allPermissionKeys();
+$customPerms = $editUser ? (array) ($editUser['custom_permissions'] ?? []) : [];
+$customOn = $customPerms !== [];
+$shownPerms = $customOn ? $customPerms : (getRoles()[$editUser['role'] ?? 'reception']['permissions'] ?? []);
 $rolePermsJson = json_encode(array_map(static fn ($r) => $r['permissions'], $allRoles));
 $messageOk = str_contains($message, 'successfully');
 include __DIR__ . '/includes/header.php';
 ?>
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h2 class="mb-1">User & role management</h2>
-        <p class="text-muted mb-0">Manage staff user types, role assignments, and permissions according to access rules.</p>
+        <h2 class="mb-1">Users <span class="badge bg-light text-dark ms-1">Master</span></h2>
+        <p class="text-muted mb-0">Create staff logins and assign a role. Menu access comes from the role.</p>
     </div>
+    <a href="roles.php" class="btn btn-outline-teal"><i class="bi bi-shield-check"></i> Roles & Menu Access</a>
 </div>
 
 <?php if ($message): ?>
@@ -45,7 +49,7 @@ include __DIR__ . '/includes/header.php';
 
 <div class="row g-4">
     <div class="col-lg-5">
-        <div class="card border-0 shadow-sm rounded-4">
+        <div class="card">
             <div class="card-body">
                 <h5 class="mb-3"><?= $editUser ? 'Edit user' : 'Create user' ?></h5>
                 <form method="post" action="users.php"><input type="hidden" name="id" value="<?= (int) ($editUser['id'] ?? 0) ?>">
@@ -63,22 +67,27 @@ include __DIR__ . '/includes/header.php';
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Role</label>
-                        <select name="role" class="form-select" onchange="updateRolePermissions(this.value)">
+                        <select name="role" class="form-select">
                             <?php foreach ($allRoles as $key => $config): ?>
-                                <option value="<?= htmlspecialchars((string) $key) ?>" <?= ($editUser['role'] ?? 'reception') === $key ? 'selected' : '' ?>><?= htmlspecialchars((string) $config['label']) ?></option>
+                                <option value="<?= htmlspecialchars((string) $key) ?>" <?= ($editUser['role'] ?? 'reception') === $key ? 'selected' : '' ?>><?= htmlspecialchars((string) $config['label']) ?> (<?= count($config['permissions']) ?> menus)</option>
                             <?php endforeach; ?>
                         </select>
+                        <div class="form-text">To change which menus a role can open, use <a href="roles.php">Roles &amp; Menu Access</a>.</div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Permissions</label>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="override_role_access" value="1" id="override_role_access" <?= $customOn ? 'checked' : '' ?> onchange="document.getElementById('customAccess').style.display = this.checked ? 'block' : 'none';">
+                        <label class="form-check-label" for="override_role_access">Give this user custom menu access (different from his role)</label>
+                    </div>
+                    <div id="customAccess" style="display:<?= $customOn ? 'block' : 'none' ?>">
                         <div class="border rounded-3 p-3">
                             <?php foreach ($allPermissions as $permission): ?>
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="permissions[]" value="<?= htmlspecialchars((string) $permission) ?>" <?= in_array($permission, $editPerms, true) ? 'checked' : '' ?>>
-                                    <label class="form-check-label"><?= htmlspecialchars((string) $permission) ?></label>
+                                    <input class="form-check-input" type="checkbox" name="permissions[]" value="<?= htmlspecialchars((string) $permission) ?>" <?= in_array($permission, $shownPerms, true) ? 'checked' : '' ?>>
+                                    <label class="form-check-label"><?= htmlspecialchars((string) ($permissionLabels[$permission] ?? ucfirst((string) $permission))) ?></label>
                                 </div>
                             <?php endforeach; ?>
                         </div>
+                        <div class="form-text">His designation (role) stays the same — only this user's menus change.</div>
                     </div>
                     <button type="submit" name="save_user" value="1" class="btn btn-primary w-100">Save user</button><?php if ($editUser): ?><a href="users.php" class="btn btn-link w-100">Cancel edit</a><?php endif; ?>
                 </form>
@@ -87,7 +96,7 @@ include __DIR__ . '/includes/header.php';
     </div>
 
     <div class="col-lg-7">
-        <div class="card border-0 shadow-sm rounded-4">
+        <div class="card">
             <div class="card-body">
                 <h5 class="mb-3">Existing users</h5>
                 <div class="table-responsive">
@@ -97,7 +106,7 @@ include __DIR__ . '/includes/header.php';
                                 <th>Name</th>
                                 <th>Username</th>
                                 <th>Role</th>
-                                <th>Permissions</th>
+                                <th>Menu access</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -106,8 +115,8 @@ include __DIR__ . '/includes/header.php';
                                 <tr>
                                     <td><?= htmlspecialchars((string) ($user['name'] ?? '')) ?></td>
                                     <td><?= htmlspecialchars((string) ($user['username'] ?? '')) ?></td>
-                                    <td><span class="badge <?= roleBadgeClass((string) ($user['role'] ?? 'reception')) ?> rounded-pill"><?= ucfirst((string) ($user['role'] ?? 'reception')) ?></span></td>
-                                    <td><?= htmlspecialchars((string) implode(', ', normalizePermissions($user['permissions'] ?? []))) ?></td>
+                                    <td><span class="badge <?= roleBadgeClass((string) ($user['role'] ?? 'reception')) ?> rounded-pill"><?= htmlspecialchars((string) ($allRoles[$user['role']]['label'] ?? ucfirst((string) $user['role']))) ?></span></td>
+                                    <td><?= !empty($user['custom_permissions']) ? '<span class="badge bg-warning text-dark">Custom</span> ' : '' ?><?= count($user['permissions'] ?? []) ?> menus</td>
                                     <td>
                                         <a href="users.php?edit=<?= (int) $user['id'] ?>" class="btn btn-sm btn-outline-primary">Edit</a>
                                         <form method="post" action="users.php" class="d-inline" onsubmit="return confirm('Delete this user?');"><input type="hidden" name="id" value="<?= (int) $user['id'] ?>"><button type="submit" name="delete_user" value="1" class="btn btn-sm btn-outline-danger">Delete</button></form>
@@ -121,15 +130,13 @@ include __DIR__ . '/includes/header.php';
         </div>
     </div>
 </div>
-
 <script>
-function updateRolePermissions(role) {
-    const permissions = <?= $rolePermsJson ?>;
-
-    document.querySelectorAll('input[name="permissions[]"]').forEach((box) => {
-        const checked = permissions[role]?.includes(box.value) ?? false;
-        box.checked = checked;
+const rolePerms = <?= $rolePermsJson ?>;
+document.querySelector('[name=role]')?.addEventListener('change', function () {
+    if (!document.getElementById('override_role_access')?.checked) return;
+    document.querySelectorAll('#customAccess input[name="permissions[]"]').forEach((box) => {
+        box.checked = (rolePerms[this.value] || []).includes(box.value);
     });
-}
+});
 </script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

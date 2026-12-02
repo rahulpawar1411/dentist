@@ -62,7 +62,7 @@ function getClinicSettings(): array
     $bool = static fn (string $k, bool $d): bool => isset($s[$k]) ? $s[$k] === '1' : $d;
 
     return [
-        'clinic_name' => $s['clinic_name'] ?? 'SmileCare Dental Clinic',
+        'clinic_name' => $s['clinic_name'] ?? 'The Golden Tooth',
         'contact_phone' => $s['contact_phone'] ?? '+91 98765 43210',
         'email' => $s['email'] ?? 'hello@smilecareclinic.com',
         'address' => $s['address'] ?? '',
@@ -120,10 +120,10 @@ function getUsers(): array
     $out = [];
     foreach (dbRows('SELECT * FROM users ORDER BY id ASC') as $r) {
         $role = (string) ($r['role'] ?? 'reception');
-        $perms = json_decode((string) ($r['permissions'] ?? ''), true);
-        if (!is_array($perms) || $perms === []) {
-            $perms = getRoles()[$role]['permissions'] ?? [];
-        }
+        $stored = json_decode((string) ($r['permissions'] ?? ''), true);
+        $stored = is_array($stored) ? array_values(array_intersect($stored, allPermissionKeys())) : [];
+        // A user can have custom menu access for himself; otherwise his role decides.
+        $perms = $stored !== [] ? $stored : (getRoles()[$role]['permissions'] ?? []);
         $out[] = [
             'id' => (int) $r['id'],
             'name' => (string) $r['name'],
@@ -131,6 +131,7 @@ function getUsers(): array
             'password' => (string) $r['password_hash'],
             'role' => $role,
             'permissions' => $perms,
+            'custom_permissions' => $stored,
         ];
     }
     return $out;
@@ -148,7 +149,7 @@ function ensureDefaultUsers(): void
         ['Front Desk', 'reception', 'reception123', 'reception'],
         ['Dr. Olivia Carter', 'doctor', 'doctor123', 'doctor'],
     ] as [$name, $user, $pass, $role]) {
-        dbExec('INSERT INTO users (name, username, password_hash, role, permissions) VALUES (?,?,?,?,?)', [$name, $user, password_hash($pass, PASSWORD_DEFAULT), $role, json_encode(getRoles()[$role]['permissions'])]);
+        dbExec('INSERT INTO users (name, username, password_hash, role, permissions) VALUES (?,?,?,?,?)', [$name, $user, password_hash($pass, PASSWORD_DEFAULT), $role, json_encode([])]);
     }
 }
 
@@ -173,10 +174,6 @@ function saveUser(array $p): string
     $username = clean($p, 'username');
     $role = clean($p, 'role', 'reception');
     $password = (string) ($p['password'] ?? '');
-    $perms = normalizePermissions($p['permissions'] ?? []);
-    if ($perms === []) {
-        $perms = getRoles()[$role]['permissions'] ?? [];
-    }
 
     if ($name === '' || $username === '') {
         return 'Name and username are required.';
@@ -189,7 +186,10 @@ function saveUser(array $p): string
         return 'This username already exists.';
     }
 
-    $json = json_encode(array_values($perms));
+    // Custom access for this particular user (role/designation stays the same).
+    $override = !empty($p['override_role_access']);
+    $custom = $override ? array_values(array_intersect(normalizePermissions($p['permissions'] ?? []), allPermissionKeys())) : [];
+    $json = json_encode($custom);
     if ($id > 0) {
         if ($password !== '') {
             dbExec('UPDATE users SET name=?, username=?, role=?, permissions=?, password_hash=? WHERE id=?', [$name, $username, $role, $json, password_hash($password, PASSWORD_DEFAULT), $id]);
@@ -584,4 +584,69 @@ function markInvoicePaid(string $code, string $method = ''): bool
     $ok = dbExec('UPDATE invoices SET status=?, payment_method=COALESCE(NULLIF(?, ""), payment_method) WHERE invoice_code=?', ['Paid', $method, $code]);
     auditLog('update', 'invoices', $code, 'marked Paid');
     return $ok;
+}
+
+// ---------------------------------------------------------------- roles (master)
+
+function saveRole(string $key, string $label, array $permissions): string
+{
+    $label = trim($label);
+    if ($label === '') {
+        return 'Role name is required.';
+    }
+    $valid = allPermissionKeys();
+    $permissions = array_values(array_intersect($valid, normalizePermissions($permissions)));
+    $roles = getRoles(true);
+
+    if ($key === '') {
+        $key = strtolower(trim((string) preg_replace('/[^a-z0-9]+/i', '_', $label), '_'));
+        if ($key === '') {
+            return 'Invalid role name.';
+        }
+        if (isset($roles[$key])) {
+            return 'A role with this name already exists.';
+        }
+        dbExec('INSERT INTO roles (role_key, label, permissions, is_system) VALUES (?,?,?,0)', [$key, $label, json_encode($permissions)]);
+        getRoles(true);
+        auditLog('create', 'roles', $key, $label);
+        return 'Role created successfully.';
+    }
+    if (!isset($roles[$key])) {
+        return 'Role not found.';
+    }
+    if ($key === 'admin') {
+        return 'Admin role always has access to every menu and cannot be changed.';
+    }
+    dbExec('UPDATE roles SET label=?, permissions=? WHERE role_key=?', [$label, json_encode($permissions), $key]);
+    getRoles(true);
+    auditLog('update', 'roles', $key, $label . ': ' . implode(',', $permissions));
+    return 'Role updated successfully.';
+}
+
+function deleteRole(string $key): string
+{
+    $roles = getRoles(true);
+    if (!isset($roles[$key])) {
+        return 'Role not found.';
+    }
+    if (!empty($roles[$key]['system'])) {
+        return 'Built-in roles cannot be deleted.';
+    }
+    $used = dbRows('SELECT COUNT(*) AS c FROM users WHERE role=?', [$key]);
+    if ((int) ($used[0]['c'] ?? 0) > 0) {
+        return 'This role is assigned to users. Change those users first.';
+    }
+    dbExec('DELETE FROM roles WHERE role_key=?', [$key]);
+    getRoles(true);
+    auditLog('delete', 'roles', $key);
+    return 'Role removed successfully.';
+}
+
+function countUsersByRole(): array
+{
+    $out = [];
+    foreach (dbRows('SELECT role, COUNT(*) AS c FROM users GROUP BY role') as $r) {
+        $out[(string) $r['role']] = (int) $r['c'];
+    }
+    return $out;
 }

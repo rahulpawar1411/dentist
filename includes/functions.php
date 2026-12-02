@@ -178,28 +178,105 @@ function generateId(array $items, string $prefix): string
     return $prefix . '-' . ($highest + 1);
 }
 
-function getRoles(): array
+/**
+ * Master menu tree = single source for sidebar AND role access checkboxes.
+ * 'primary' items own the permission checkbox; other items just reuse that permission.
+ */
+function getMenuTree(): array
 {
     return [
-        'admin' => [
-            'label' => 'Admin',
-            'permissions' => ['dashboard','patients','appointments','treatments','doctors','billing','reports','settings','users','portal','family','feedback','payroll','schedule','chart','prescription','documents','loyalty','inventory'],
-        ],
-        'reception' => [
-            'label' => 'Reception',
-            'permissions' => ['dashboard','patients','appointments','billing','reports','portal','family','feedback','documents','loyalty','prescription'],
-        ],
-        'doctor' => [
-            'label' => 'Doctor',
-            'permissions' => ['dashboard','appointments','patients','portal','reports','chart','prescription','documents','schedule'],
-        ],
-        'manager' => [
-            'label' => 'Manager',
-            'permissions' => ['dashboard','patients','appointments','billing','reports','settings','feedback','loyalty','inventory','schedule'],
-        ],
+        ['key' => 'main', 'title' => '', 'icon' => 'bi-house', 'items' => [
+            ['label' => 'Dashboard', 'url' => 'dashboard.php', 'permission' => 'dashboard', 'icon' => 'bi-speedometer2', 'primary' => true],
+            ['label' => 'New Appointment', 'url' => 'appointments.php', 'permission' => 'appointments', 'icon' => 'bi-plus-circle'],
+            ['label' => 'Tutorial', 'url' => 'tutorial.php', 'permission' => 'dashboard', 'icon' => 'bi-journal-text'],
+        ]],
+        ['key' => 'master', 'title' => 'Master', 'icon' => 'bi-sliders', 'items' => [
+            ['label' => 'Roles & Menu Access', 'url' => 'roles.php', 'permission' => 'users', 'icon' => 'bi-shield-check', 'primary' => true, 'perm_label' => 'Roles & Users (master)'],
+            ['label' => 'Users', 'url' => 'users.php', 'permission' => 'users', 'icon' => 'bi-person-gear'],
+            ['label' => 'Doctors', 'url' => 'doctors.php', 'permission' => 'doctors', 'icon' => 'bi-person-video3', 'primary' => true],
+            ['label' => 'Treatments', 'url' => 'treatments.php', 'permission' => 'treatments', 'icon' => 'bi-heart-pulse', 'primary' => true],
+            ['label' => 'Settings', 'url' => 'settings.php', 'permission' => 'settings', 'icon' => 'bi-gear', 'primary' => true],
+        ]],
+        ['key' => 'patients', 'title' => 'Patients', 'icon' => 'bi-people', 'items' => [
+            ['label' => 'Patients', 'url' => 'patients.php', 'permission' => 'patients', 'icon' => 'bi-people', 'primary' => true],
+            ['label' => 'Patient Statement', 'url' => 'patient_statement.php', 'permission' => 'patients', 'icon' => 'bi-file-earmark-text'],
+            ['label' => 'Portal', 'url' => 'portal.php', 'permission' => 'portal', 'icon' => 'bi-person-badge', 'primary' => true],
+            ['label' => 'Billing', 'url' => 'billing.php', 'permission' => 'billing', 'icon' => 'bi-receipt', 'primary' => true],
+            ['label' => 'Family', 'url' => 'family_accounts.php', 'permission' => 'family', 'icon' => 'bi-people', 'primary' => true],
+            ['label' => 'Feedback', 'url' => 'feedback.php', 'permission' => 'feedback', 'icon' => 'bi-chat-left-text', 'primary' => true],
+        ]],
+        ['key' => 'scheduling', 'title' => 'Scheduling & Clinical', 'icon' => 'bi-calendar3', 'items' => [
+            ['label' => 'Appointments', 'url' => 'appointments.php?view=calendar', 'permission' => 'appointments', 'icon' => 'bi-calendar3', 'primary' => true],
+            ['label' => 'Doctor Schedule', 'url' => 'schedule.php', 'permission' => 'schedule', 'icon' => 'bi-calendar-week', 'primary' => true],
+            ['label' => 'Dental Chart', 'url' => 'dental_chart.php', 'permission' => 'chart', 'icon' => 'bi-grid', 'primary' => true],
+            ['label' => 'Prescription', 'url' => 'prescription.php', 'permission' => 'prescription', 'icon' => 'bi-file-earmark-medical', 'primary' => true],
+            ['label' => 'Documents', 'url' => 'documents.php', 'permission' => 'documents', 'icon' => 'bi-folder2-open', 'primary' => true],
+        ]],
+        ['key' => 'analytic', 'title' => 'Analytic & Stock', 'icon' => 'bi-bar-chart', 'items' => [
+            ['label' => 'Reports', 'url' => 'reports.php', 'permission' => 'reports', 'icon' => 'bi-bar-chart', 'primary' => true],
+            ['label' => 'Payroll', 'url' => 'payroll.php', 'permission' => 'payroll', 'icon' => 'bi-cash-coin', 'primary' => true],
+            ['label' => 'Loyalty', 'url' => 'loyalty.php', 'permission' => 'loyalty', 'icon' => 'bi-gift', 'primary' => true],
+            ['label' => 'Inventory', 'url' => 'inventory.php', 'permission' => 'inventory', 'icon' => 'bi-box-seam', 'primary' => true],
+        ]],
     ];
 }
 
+/** Every permission key that exists in the menu tree. */
+function allPermissionKeys(): array
+{
+    $keys = [];
+    foreach (getMenuTree() as $group) {
+        foreach ($group['items'] as $item) {
+            $keys[$item['permission']] = true;
+        }
+    }
+    return array_keys($keys);
+}
+
+function getDefaultRoles(): array
+{
+    return [
+        'admin' => ['label' => 'Admin', 'permissions' => allPermissionKeys()],
+        'reception' => ['label' => 'Reception', 'permissions' => ['dashboard','patients','appointments','billing','reports','portal','family','feedback','documents','loyalty','prescription']],
+        'doctor' => ['label' => 'Doctor', 'permissions' => ['dashboard','appointments','patients','portal','reports','chart','prescription','documents','schedule']],
+        'manager' => ['label' => 'Manager', 'permissions' => ['dashboard','patients','appointments','billing','reports','settings','feedback','loyalty','inventory','schedule']],
+    ];
+}
+
+/** Roles live in the `roles` table (edit them on Roles & Menu Access). Admin always has every menu. */
+function getRoles(bool $refresh = false): array
+{
+    static $cache = null;
+    if ($refresh) {
+        $cache = null;
+    }
+    if ($cache !== null) {
+        return $cache;
+    }
+    $rows = dbRows('SELECT * FROM roles ORDER BY is_system DESC, label ASC');
+    if (empty($rows)) {
+        foreach (getDefaultRoles() as $key => $r) {
+            dbExec('INSERT IGNORE INTO roles (role_key, label, permissions, is_system) VALUES (?,?,?,1)', [$key, $r['label'], json_encode($r['permissions'])]);
+        }
+        $rows = dbRows('SELECT * FROM roles ORDER BY is_system DESC, label ASC');
+    }
+    if (empty($rows)) {
+        return $cache = getDefaultRoles();
+    }
+    $roles = [];
+    foreach ($rows as $r) {
+        $perms = json_decode((string) ($r['permissions'] ?? ''), true);
+        $roles[(string) $r['role_key']] = [
+            'label' => (string) $r['label'],
+            'permissions' => is_array($perms) ? array_values($perms) : [],
+            'system' => (bool) ($r['is_system'] ?? false),
+        ];
+    }
+    if (isset($roles['admin'])) {
+        $roles['admin']['permissions'] = allPermissionKeys();
+    }
+    return $cache = $roles;
+}
 function normalizePermissions($permissions): array
 {
     if (!is_array($permissions)) {
@@ -381,6 +458,14 @@ function requireLogin(): void
     if (!currentUser()) {
         header('Location: index.php');
         exit;
+    }
+    // Refresh this user's effective menu access (role + his own custom access), so changes apply without re-login.
+    $uid = (int) ($_SESSION['user']['id'] ?? 0);
+    foreach (getUsers() as $dbUser) {
+        if ((int) $dbUser['id'] === $uid) {
+            $_SESSION['user']['permissions'] = $dbUser['permissions'];
+            break;
+        }
     }
     // CSRF protection for every state-changing POST
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !verifyCsrf()) {
