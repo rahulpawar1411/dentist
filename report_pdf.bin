@@ -1,0 +1,109 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 800 >>\nstream\nBT
+/F1 18 Tf
+50 760 Td
+(Clinic Financial Report) Tj
+ET
+BT
+/F1 11 Tf
+50 732 Td
+(Generated: 2026-11-06 03:16:23) Tj
+ET
+BT
+/F1 11 Tf
+50 714 Td
+(Total invoices: 1) Tj
+ET
+BT
+/F1 11 Tf
+50 696 Td
+(Total amount: ₹780.00) Tj
+ET
+BT
+/F1 11 Tf
+50 678 Td
+(Paid amount: ₹780.00) Tj
+ET
+BT
+/F1 11 Tf
+50 660 Td
+(Pending amount: ₹0.00) Tj
+ET
+BT
+/F1 11 Tf
+50 642 Td
+(Partially paid amount: ₹0.00) Tj
+ET
+BT
+/F1 12 Tf
+50 600 Td
+(Invoice No.) Tj
+ET
+BT
+/F1 12 Tf
+150 600 Td
+(Patient Name) Tj
+ET
+BT
+/F1 12 Tf
+330 600 Td
+(Date) Tj
+ET
+BT
+/F1 12 Tf
+420 600 Td
+(Amount) Tj
+ET
+BT
+/F1 12 Tf
+500 600 Td
+(Status) Tj
+ET
+BT
+/F1 10 Tf
+50 588 Td
+(INV-1001) Tj
+ET
+BT
+/F1 10 Tf
+150 588 Td
+(Aisha Khan) Tj
+ET
+BT
+/F1 10 Tf
+330 588 Td
+(2026-11-05) Tj
+ET
+BT
+/F1 10 Tf
+420 588 Td
+(₹780.00) Tj
+ET
+BT
+/F1 10 Tf
+500 588 Td
+(Paid) Tj
+ET
+\nendstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000001095 00000 n \ntrailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1165
+%%EOF

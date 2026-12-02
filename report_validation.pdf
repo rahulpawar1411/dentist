@@ -1,0 +1,181 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1525 >>
+stream
+q
+0.96 0.97 0.99 rg
+0 0 595 842 re
+f
+Q
+BT
+/F2 20 Tf
+1 0 0 1 150 770 Tm
+(Clinic Financial Report) Tj
+ET
+BT
+/F1 12 Tf
+1 0 0 1 80 700 Tm
+(Generated: 2026-11-06 03:39:48) Tj
+ET
+BT
+/F1 12 Tf
+1 0 0 1 80 676 Tm
+(Total invoices: 3) Tj
+ET
+BT
+/F1 12 Tf
+1 0 0 1 80 652 Tm
+(Total amount: INR 1,960.00) Tj
+ET
+BT
+/F1 12 Tf
+1 0 0 1 80 628 Tm
+(Paid amount: INR 780.00) Tj
+ET
+BT
+/F1 12 Tf
+1 0 0 1 80 604 Tm
+(Pending amount: INR 220.00) Tj
+ET
+BT
+/F1 12 Tf
+1 0 0 1 80 580 Tm
+(Partially paid amount: INR 960.00) Tj
+ET
+q
+0.8 0.8 0.8 RG
+45 170 500 110 re
+S
+Q
+BT
+/F2 9.5 Tf
+1 0 0 1 60 235 Tm
+(Invoice No.) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 165 235 Tm
+(Patient Name) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 290 235 Tm
+(Date) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 375 235 Tm
+(Amount) Tj
+ET
+BT
+/F2 9.5 Tf
+1 0 0 1 455 235 Tm
+(Status) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 60 215 Tm
+(INV-1003) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 165 215 Tm
+(Maria Lopez) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 290 215 Tm
+(2026-11-07) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 375 215 Tm
+(INR 960.00) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 455 215 Tm
+(Partially Paid) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 60 197 Tm
+(INV-1001) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 165 197 Tm
+(Aisha Khan) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 290 197 Tm
+(2026-11-05) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 375 197 Tm
+(INR 780.00) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 455 197 Tm
+(Paid) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 60 179 Tm
+(INV-1002) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 165 179 Tm
+(Daniel Brooks) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 290 179 Tm
+(2026-11-05) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 375 179 Tm
+(INR 220.00) Tj
+ET
+BT
+/F1 9 Tf
+1 0 0 1 455 179 Tm
+(Pending) Tj
+ET
+
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n
+0000000058 00000 n
+0000000115 00000 n
+0000000251 00000 n
+0000000321 00000 n
+0000000396 00000 n
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1973
+%%EOF

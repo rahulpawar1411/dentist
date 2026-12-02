@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Clinic Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="http://localhost:8000/assets/css/style.css">
+</head>
+<body>
+            <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="dashboard.php">Dental Clinic Management</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                                                                    <li class="nav-item">
+                                    <a class="nav-link active" href="dashboard.php">Dashboard</a>
+                                </li>
+                                                                                                                <li class="nav-item">
+                                    <a class="nav-link " href="tutorial.php">Tutorial</a>
+                                </li>
+                                                                                                                <li class="nav-item">
+                                    <a class="nav-link " href="patients.php">Patients</a>
+                                </li>
+                                                                                                                <li class="nav-item">
+                                    <a class="nav-link " href="portal.php">Portal</a>
+                                </li>
+                                                                                                                <li class="nav-item">
+                                    <a class="nav-link " href="appointments.php">Appointments</a>
+                                </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li class="nav-item">
+                                    <a class="nav-link " href="reports.php">Reports</a>
+                                </li>
+                                                                                                                                                                                </ul>
+                    <div class="d-flex align-items-center gap-3 text-white">
+                        <span class="badge bg-success rounded-pill px-3 py-2">Doctor</span>
+                        <span class="fw-semibold">Dr. Olivia Carter</span>
+                        <a class="btn btn-light btn-sm" href="logout.php">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Clinic Overview</h2>
+        <p class="text-muted mb-0">Daily operational insights for the dental practice.</p>
+    </div>
+    <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">Live demo data</span>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-box">
+            <span class="label">Patients</span>
+            <strong>3</strong>
+            <small>Registered</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <span class="label">Appointments</span>
+            <strong>0</strong>
+            <small>Today</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <span class="label">Revenue</span>
+            <strong>₹1,960.00</strong>
+            <small>This month</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <span class="label">Follow-ups</span>
+            <strong>1</strong>
+            <small>Pending</small>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">Upcoming appointments</h5>
+                    <a href="appointments.php" class="btn btn-sm btn-outline-primary">View all</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                                            <tr>
+                                    <td>Aisha Khan</td>
+                                    <td>Dr. Olivia Carter</td>
+                                    <td>2026-11-05 at 09:30</td>
+                                    <td><span class="badge bg-success-subtle text-success">Confirmed</span></td>
+                                </tr>
+                                                            <tr>
+                                    <td>Daniel Brooks</td>
+                                    <td>Dr. Thomas Reed</td>
+                                    <td>2026-11-05 at 11:00</td>
+                                    <td><span class="badge bg-success-subtle text-success">Pending</span></td>
+                                </tr>
+                                                            <tr>
+                                    <td>Maria Lopez</td>
+                                    <td>Dr. Olivia Carter</td>
+                                    <td>2026-11-07 at 14:15</td>
+                                    <td><span class="badge bg-success-subtle text-success">Confirmed</span></td>
+                                </tr>
+                                                    </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <h5 class="mb-3">Patient list</h5>
+                <div class="list-group list-group-flush">
+                                            <div class="list-group-item px-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Aisha Khan</strong>
+                                    <div class="small text-muted">+1 555 102 5520</div>
+                                </div>
+                                <span class="badge bg-light text-dark">Active</span>
+                            </div>
+                        </div>
+                                            <div class="list-group-item px-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Daniel Brooks</strong>
+                                    <div class="small text-muted">+1 555 204 9901</div>
+                                </div>
+                                <span class="badge bg-light text-dark">Follow-up</span>
+                            </div>
+                        </div>
+                                            <div class="list-group-item px-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Maria Lopez</strong>
+                                    <div class="small text-muted">+1 555 874 2240</div>
+                                </div>
+                                <span class="badge bg-light text-dark">Active</span>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 mt-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Recent billing</h5>
+            <a href="billing.php" class="btn btn-sm btn-outline-primary">Open billing</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                            <tr>
+                            <td>INV-1001</td>
+                            <td>Aisha Khan</td>
+                            <td>2026-11-05</td>
+                            <td>₹780.00</td>
+                            <td><span class="badge bg-info-subtle text-info">Paid</span></td>
+                        </tr>
+                                            <tr>
+                            <td>INV-1002</td>
+                            <td>Daniel Brooks</td>
+                            <td>2026-11-05</td>
+                            <td>₹220.00</td>
+                            <td><span class="badge bg-info-subtle text-info">Pending</span></td>
+                        </tr>
+                                            <tr>
+                            <td>INV-1003</td>
+                            <td>Maria Lopez</td>
+                            <td>2026-11-07</td>
+                            <td>₹960.00</td>
+                            <td><span class="badge bg-info-subtle text-info">Partially Paid</span></td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
